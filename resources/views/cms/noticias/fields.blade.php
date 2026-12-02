@@ -12,20 +12,20 @@
 
 <!-- Titulo Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('titulo', 'Titulo:') !!}
-    {!! Form::text('titulo', null, ['class' => 'form-control','maxlength' => 180,'maxlength' => 180]) !!}
+    <label for="titulo">Titulo:</label>
+    <input type="text" name="titulo" id="titulo" class="form-control" maxlength="180" value="{{ old('titulo', $noticia->titulo ?? '') }}">
 </div>
 
 <!-- Descripcion Field -->
 <div class="form-group col-sm-12 col-lg-12">
-    {!! Form::label('descripcion', 'Descripcion:') !!}
-    {!! Form::textarea('descripcion', null, ['class' => 'form-control','id'=>"descripcion"]) !!}
+    <label for="descripcion">Descripcion:</label>
+    <textarea name="descripcion" id="descripcion" class="form-control" cols="50" rows="10">{{ old('descripcion', $noticia->descripcion ?? '') }}</textarea>
 </div>
 
 <!-- Fecha Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('fecha', 'Fecha:') !!}
-    {!! Form::text('fecha', null, ['class' => 'form-control','id'=>'fecha']) !!}
+    <label for="fecha">Fecha:</label>
+    <input type="text" name="fecha" id="fecha" class="form-control" value="{{ old('fecha', $noticia->fecha ?? '') }}">
 </div>
 
 @push('page_scripts')
@@ -50,18 +50,25 @@
 
 <!-- Categoria Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('categorias', 'Categoria:') !!}
+    <label for="categorias">Categoria:</label>
 
-    {!!Form::select('categorias[]', $categorias,null,['class' => 'form-control js-example-basic-multiple','id'=>'categorias[]', 'multiple'=>"multiple"])!!}
+    @php
+        $categoriasSeleccionadas = old('categorias', isset($noticia) ? $noticia->categorias->pluck('id')->all() : []);
+    @endphp
+    <select name="categorias[]" id="categorias[]" class="form-control js-example-basic-multiple" multiple="multiple">
+        @foreach ($categorias as $id => $nombre)
+            <option value="{{ $id }}" @selected(in_array($id, (array) $categoriasSeleccionadas))>{{ $nombre }}</option>
+        @endforeach
+    </select>
 </div>
 
 
 <!-- Publicada Field -->
 <div class="form-group col-sm-3">
     <div class="form-check">
-        {!! Form::hidden('publicada', 0, ['class' => 'form-check-input']) !!}
-        {!! Form::checkbox('publicada', '1', null, ['class' => 'form-check-input']) !!}
-        {!! Form::label('publicada', 'Publicada', ['class' => 'form-check-label']) !!}
+        <input type="hidden" name="publicada" value="0" class="form-check-input">
+        <input type="checkbox" name="publicada" id="publicada" value="1" class="form-check-input" @checked(old('publicada', $noticia->publicada ?? false))>
+        <label for="publicada" class="form-check-label">Publicada</label>
     </div>
 </div>
 
@@ -69,41 +76,41 @@
 <!-- Destacada Field -->
 <div class="form-group col-sm-3">
     <div class="form-check">
-        {!! Form::hidden('destacada', 0, ['class' => 'form-check-input']) !!}
-        {!! Form::checkbox('destacada', '1', null, ['class' => 'form-check-input']) !!}
-        {!! Form::label('destacada', 'Destacada', ['class' => 'form-check-label']) !!}
+        <input type="hidden" name="destacada" value="0" class="form-check-input">
+        <input type="checkbox" name="destacada" id="destacada" value="1" class="form-check-input" @checked(old('destacada', $noticia->destacada ?? false))>
+        <label for="destacada" class="form-check-label">Destacada</label>
     </div>
 </div>
 
 <!-- imagenes  -->
 <div class="form-group col-sm-12">
     <div class="custom-file">
-        {!! Form::label('imagenes', 'Cargar imagen:',['class'=>'custom-file-label']) !!}
-        {!!Form::file('imagenes[]',['class' => 'custom-file-input ','id'=>'imagenes[]','accept'=>"image/*" ])!!}
+        <label for="imagenes" class="custom-file-label">Cargar imagen:</label>
+        <input type="file" name="imagenes[]" id="imagenes[]" class="custom-file-input" accept="image/*">
     </div>
 </div>
 <div class="form-group col-sm-12">
     <div class="custom-file">
-        {!! Form::label('imagenes', 'Cargar imagen:',['class'=>'custom-file-label']) !!}
-        {!!Form::file('imagenes[]',['class' => 'custom-file-input ','id'=>'imagenes[]'])!!}
+        <label for="imagenes" class="custom-file-label">Cargar imagen:</label>
+        <input type="file" name="imagenes[]" id="imagenes[]" class="custom-file-input">
     </div>
 </div>
 <div class="form-group col-sm-12">
     <div class="custom-file">
-        {!! Form::label('imagenes', 'Cargar imagen:',['class'=>'custom-file-label']) !!}
-        {!!Form::file('imagenes[]',['class' => 'custom-file-input ','id'=>'imagenes[]'])!!}
+        <label for="imagenes" class="custom-file-label">Cargar imagen:</label>
+        <input type="file" name="imagenes[]" id="imagenes[]" class="custom-file-input">
     </div>
 </div>
 <div class="form-group col-sm-12">
     <div class="custom-file">
-        {!! Form::label('imagenes', 'Cargar imagen:',['class'=>'custom-file-label']) !!}
-        {!!Form::file('imagenes[]',['class' => 'custom-file-input ','id'=>'imagenes[]'])!!}
+        <label for="imagenes" class="custom-file-label">Cargar imagen:</label>
+        <input type="file" name="imagenes[]" id="imagenes[]" class="custom-file-input">
     </div>
 </div>
 <div class="form-group col-sm-12">
     <div class="custom-file">
-        {!! Form::label('imagenes', 'Cargar imagen:',['class'=>'custom-file-label']) !!}
-        {!!Form::file('imagenes[]',['class' => 'custom-file-input ','id'=>'imagenes[]'])!!}
+        <label for="imagenes" class="custom-file-label">Cargar imagen:</label>
+        <input type="file" name="imagenes[]" id="imagenes[]" class="custom-file-input">
     </div>
 </div>
 

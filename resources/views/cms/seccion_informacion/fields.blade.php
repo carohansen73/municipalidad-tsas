@@ -12,23 +12,27 @@
 
 <!-- Seccion Id Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('seccion_id', 'Seccion:') !!}
+    <label for="seccion_id">Seccion:</label>
 
 
-    {!!Form::select('seccion_id', $secciones,null,['class' => 'form-control '])!!}
+    <select name="seccion_id" id="seccion_id" class="form-control ">
+        @foreach ($secciones as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('seccion_id', $seccionInformacion->seccion_id ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 
 </div>
 
 <!-- Titulo Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('titulo', 'Titulo:') !!}
-    {!! Form::text('titulo', null, ['class' => 'form-control','maxlength' => 191,'maxlength' => 191]) !!}
+    <label for="titulo">Titulo:</label>
+    <input type="text" name="titulo" id="titulo" class="form-control" maxlength="191" value="{{ old('titulo', $seccionInformacion->titulo ?? '') }}">
 </div>
 
 <!-- Informacion Field -->
 <div class="form-group col-sm-12 col-lg-12">
-    {!! Form::label('informacion', 'Informacion:') !!}
-    {!! Form::textarea('informacion', null, ['class' => 'form-control','id'=>"informacion"]) !!}
+    <label for="informacion">Informacion:</label>
+    <textarea name="informacion" class="form-control" id="informacion" cols="50" rows="10">{{ old('informacion', $seccionInformacion->informacion ?? '') }}</textarea>
 </div>
 
 @push('page_scripts')
@@ -53,7 +57,7 @@
     @foreach ($seccionInformacion->galeria as $img )
         <div class="form-group col-sm-4">
 
-            {!! Form::label('img', 'Img') !!}
+            <label for="img">Img</label>
             <div class="input-group">
                 <span class="input-group-btn mb-2">
                     <span class="btn btn-primary btn-sm" onclick="$(this).parent().find('input[type=file]').click();">Seleccionar</span>
@@ -76,7 +80,7 @@
 
 @else
 
-    {!! Form::label('img', 'Img') !!}
+    <label for="img">Img</label>
     <div class="input-group">
         <span class="input-group-btn mb-2">
             <span class="btn btn-primary btn-sm" onclick="$(this).parent().find('input[type=file]').click();">Seleccionar</span>
@@ -91,14 +95,14 @@
 
 {{-- <!-- Img 3 Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('img_3', 'Img 3:') !!}
-    {!! Form::text('img_3', null, ['class' => 'form-control','maxlength' => 191,'maxlength' => 191]) !!}
+    <label for="img_3">Img 3:</label>
+    <input type="text" name="img_3" id="img_3" class="form-control" maxlength="191" value="{{ old('img_3', $seccionInformacion->img_3 ?? '') }}">
 </div>
 
 <!-- Img 4 Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('img_4', 'Img 4:') !!}
-    {!! Form::text('img_4', null, ['class' => 'form-control','maxlength' => 191,'maxlength' => 191]) !!}
+    <label for="img_4">Img 4:</label>
+    <input type="text" name="img_4" id="img_4" class="form-control" maxlength="191" value="{{ old('img_4', $seccionInformacion->img_4 ?? '') }}">
 </div> --}}
 
 

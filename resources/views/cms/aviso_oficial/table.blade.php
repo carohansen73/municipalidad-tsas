@@ -21,8 +21,9 @@
                         <td>{{ $avisoOficial->area }}</td>
                         <td>  {{ \Carbon\Carbon::parse($avisoOficial->fecha)->format('d-m-Y')}} </td>
                         <td width="120">
-                            {{-- PARA ELIMINAR DESCOMENTAR form::open, Form::button, Form::close --}}
-                            {!! Form::open(['route' => ['avisoOficial.destroy', $avisoOficial->id], 'method' => 'delete']) !!}
+                            <form method="POST" action="{{ route('avisoOficial.destroy', $avisoOficial->id) }}">
+                            @csrf
+                            @method('DELETE')
                             <div class='btn-group'>
                                 @can('avisoOficial.edit')
                                     <a href="{{ route('avisoOficial.edit', [$avisoOficial->id]) }}" class='btn btn-default btn-xs'>
@@ -30,10 +31,10 @@
                                     </a>
                                 @endcan
                                 @can('avisoOficial.destroy')
-                                    {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Seguro que quiere eliminar?')"]) !!}
+                                    <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Seguro que quiere eliminar?')"><i class="far fa-trash-alt"></i></button>
                                 @endcan
                             </div>
-                             {!! Form::close() !!}
+                             </form>
                         </td>
                     </tr>
                 @endforeach

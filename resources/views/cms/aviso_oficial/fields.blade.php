@@ -1,25 +1,29 @@
 <!-- Titulo Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('titulo', 'Titulo:') !!}
-    {!! Form::text('titulo', null, ['class' => 'form-control','maxlength' => 100,'maxlength' => 100]) !!}
+    <label for="titulo">Titulo:</label>
+    <input type="text" name="titulo" id="titulo" class="form-control" maxlength="100" value="{{ old('titulo', $avisoOficial->titulo ?? '') }}">
 </div>
 
 <!-- Descripcion Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('descripcion', 'Descripcion:') !!}
-    {!! Form::text('descripcion', null, ['class' => 'form-control','maxlength' => 300,'maxlength' => 300]) !!}
+    <label for="descripcion">Descripcion:</label>
+    <input type="text" name="descripcion" id="descripcion" class="form-control" maxlength="300" value="{{ old('descripcion', $avisoOficial->descripcion ?? '') }}">
 </div>
 
 <!-- Area Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('area', 'Area:') !!}
-    {!! Form::select('area', $areas, null, ['class' => 'form-control']) !!}
+    <label for="area">Area:</label>
+    <select name="area" id="area" class="form-control">
+        @foreach ($areas as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('area', $avisoOficial->area ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 </div>
 
 <!-- Fecha Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('fecha', 'Fecha:') !!}
-    {!! Form::text('fecha', null, ['class' => 'form-control','id'=>'fecha']) !!}
+    <label for="fecha">Fecha:</label>
+    <input type="text" name="fecha" class="form-control" id="fecha" value="{{ old('fecha', $avisoOficial->fecha ?? '') }}">
 </div>
 
 @push('page_scripts')
@@ -36,7 +40,7 @@
 {{-- @if(!isset($avisoOficial)) --}}
  <!-- Nombre Field -->
     <div class="form-group col-sm-12">
-        {!! Form::label('nombre', ' Archivo') !!}
+        <label for="nombre"> Archivo</label>
         <div class="input-group">
             <span class="input-group-btn">
                 <span class="btn btn-primary" onclick="$(this).parent().find('input[type=file]').click();">Seleccionar</span>

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,10 +25,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        DB::listen(function ($query) {
-            \Log::info($query->sql);          // SQL Query
-            \Log::info($query->bindings);     // Query Bindings (parameters)
-            \Log::info($query->time);         // Query execution time
-        });
+        // Antes lo registraba infyomlabs/adminlte-templates; las vistas ya están copiadas en resources/views/vendor
+        View::addNamespace('adminlte-templates', resource_path('views/vendor/adminlte-templates'));
     }
 }

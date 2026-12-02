@@ -1,13 +1,13 @@
 <!-- Artista Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('artista', 'Artista:') !!}
-    {!! Form::text('artista', null, ['class' => 'form-control','maxlength' => 191,'maxlength' => 191]) !!}
+    <label for="artista">Artista:</label>
+    <input type="text" name="artista" id="artista" class="form-control" maxlength="191" value="{{ old('artista', $lineUp->artista ?? '') }}">
 </div>
 
 <!-- Fecha Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('fecha', 'Fecha:') !!}
-    {!! Form::text('fecha', null, ['class' => 'form-control','id'=>'fecha']) !!}
+    <label for="fecha">Fecha:</label>
+    <input type="text" name="fecha" class="form-control" id="fecha" value="{{ old('fecha', $lineUp->fecha ?? '') }}">
 </div>
 
 @push('page_scripts')
@@ -23,7 +23,7 @@
 
 
 <div class="form-group col-sm-12">
-    {!! Form::label('img', 'Foto*') !!}
+    <label for="img">Foto*</label>
     <div class="input-group">
         <span class="input-group-btn">
             <span class="btn btn-primary" onclick="$(this).parent().find('input[type=file]').click();">Seleccionar</span>

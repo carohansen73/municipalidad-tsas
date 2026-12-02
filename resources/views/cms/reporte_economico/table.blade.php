@@ -17,7 +17,9 @@
             <td>{{ $reporteEconomico->anio }}</td>
             <td>{{ $reporteEconomico->sector }}</td>
             <td width="120">
-                    {!! Form::open(['route' => ['reporteEconomico.destroy', $reporteEconomico->id], 'method' => 'delete']) !!}
+                    <form method="POST" action="{{ route('reporteEconomico.destroy', $reporteEconomico->id) }}">
+                    @csrf
+                    @method('DELETE')
                     <div class='btn-group'>
                     {{--  <a href="{{ route('reporteEconomico.show', [$reporteEconomico->id]) }}"
                         class='btn btn-default btn-xs'>
@@ -27,9 +29,9 @@
                         class='btn btn-default btn-xs'>
                             <i class="far fa-edit"></i>
                         </a>
-                        {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                        <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure?')"><i class="far fa-trash-alt"></i></button>
                     </div>
-                    {!! Form::close() !!}
+                    </form>
                 </td>
             </tr>
         @endforeach

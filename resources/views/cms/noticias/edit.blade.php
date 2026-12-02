@@ -17,7 +17,9 @@
 
         <div class="card">
 
-            {!! Form::model($noticia, ['route' => ['noticias.update', $noticia->id], 'method' => 'patch','files' => true]) !!}
+            <form method="POST" action="{{ route('noticias.update', $noticia->id) }}" enctype="multipart/form-data">
+            @csrf
+            @method('PATCH')
 
             <div class="card-body">
                 <div class="row">
@@ -26,10 +28,10 @@
             </div>
 
             <div class="card-footer">
-                {!! Form::submit('Guardar', ['class' => 'btn btn-primary']) !!}
+                <button type="submit" class="btn btn-primary">Guardar</button>
                 <a href="{{ route('noticias.index') }}" class="btn btn-default">Cancelar</a>
             </div>
-            {!! Form::close() !!}
+            </form>
             <div class="container">
 
                 @include('cms.noticias.imagenes')

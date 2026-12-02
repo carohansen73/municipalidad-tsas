@@ -22,7 +22,9 @@
             {{--}} <td>{{ $seccionInformacion->img_3 }}</td>
                 <td>{{ $seccionInformacion->img_4 }}</td> --}}
                     <td width="120">
-                        {!! Form::open(['route' => ['seccionInformacion.destroy', $seccionInformacion->id], 'method' => 'delete']) !!}
+                        <form method="POST" action="{{ route('seccionInformacion.destroy', $seccionInformacion->id) }}">
+                        @csrf
+                        @method('DELETE')
                         <div class='btn-group'>
                             <a href="{{ route('seccionInformacion.show', [$seccionInformacion->id]) }}"
                             class='btn btn-default btn-xs'>
@@ -32,9 +34,9 @@
                             class='btn btn-default btn-xs'>
                                 <i class="far fa-edit"></i>
                             </a>
-                            {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                            <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure?')"><i class="far fa-trash-alt"></i></button>
                         </div>
-                        {!! Form::close() !!}
+                        </form>
                     </td>
                 </tr>
             @endforeach
@@ -59,7 +61,9 @@
                     <td> <a href="{{ route('seccionInformacion.indexSections', [$seccion->nombre]) }}"> {{ $seccion->nombre }}</a></td>
 
                     <td width="120">
-                        {!! Form::open(['route' => ['seccionInformacion.destroy', $seccion->id], 'method' => 'delete']) !!}
+                        <form method="POST" action="{{ route('seccionInformacion.destroy', $seccion->id) }}">
+                        @csrf
+                        @method('DELETE')
                         <div class='btn-group'>
                             {{-- <a href="{{ route('seccionInformacion.show', [$seccionInformacion->id]) }}"
                             class='btn btn-default btn-xs'>
@@ -71,10 +75,10 @@
                                 </a>
                             @endcan
                             @can('seccionInformacion.destroy')
-                                {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                                <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure?')"><i class="far fa-trash-alt"></i></button>
                             @endcan
                         </div>
-                        {!! Form::close() !!}
+                        </form>
                     </td>
                 </tr>
             @endforeach

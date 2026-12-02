@@ -1,30 +1,30 @@
 <!-- Titulo Field -->
 <div class="col-sm-12">
-    {!! Form::label('titulo', 'Titulo:') !!}
+    <label for="titulo">Titulo:</label>
     <p>{{ $convocatorias->titulo }}</p>
 </div>
 
 <!-- Descripcion Field -->
 <div class="col-sm-12">
-    {!! Form::label('descripcion', 'Descripcion:') !!}
+    <label for="descripcion">Descripcion:</label>
     <p>{{ $convocatorias->descripcion }}</p>
 </div>
 
 <!-- Telefono Field -->
 <div class="col-sm-12">
-    {!! Form::label('telefono', 'Telefono:') !!}
+    <label for="telefono">Telefono:</label>
     <p>{{ $convocatorias->telefono }}</p>
 </div>
 
 <!-- Email Field -->
 <div class="col-sm-12">
-    {!! Form::label('email', 'Email:') !!}
+    <label for="email">Email:</label>
     <p>{{ $convocatorias->email }}</p>
 </div>
 
 <!-- Img Field -->
 <div class="col-sm-12">
-    {!! Form::label('img', 'Img:') !!}
+    <label for="img">Img:</label>
     <p>{{ $convocatorias->img }}</p>
 </div>
 

@@ -17,7 +17,9 @@
             <td>{{ $archivos->seccion_id }}</td>
             <td>{{ $archivos->sub_seccion }}</td>
                 <td width="120">
-                    {!! Form::open(['route' => ['archivos.destroy', $archivos->id], 'method' => 'delete']) !!}
+                    <form method="POST" action="{{ route('archivos.destroy', $archivos->id) }}">
+                    @csrf
+                    @method('DELETE')
                     <div class='btn-group'>
                         {{-- <a href="{{ route('archivos.show', [$archivos->id]) }}"
                            class='btn btn-default btn-xs'>
@@ -29,10 +31,10 @@
                             </a>
                         @endcan
                         @can('archivos.destroy')
-                            {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Seguro que desea eliminar el archivo?')"]) !!}
+                            <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Seguro que desea eliminar el archivo?')"><i class="far fa-trash-alt"></i></button>
                         @endcan
                     </div>
-                    {!! Form::close() !!}
+                    </form>
                 </td>
             </tr>
         @endforeach

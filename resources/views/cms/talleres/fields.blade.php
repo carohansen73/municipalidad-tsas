@@ -30,43 +30,47 @@
 
 {{-- Nombre --}}
 <div class="form-group col-sm-8">
-    {!! Form::label('nombre', 'Nombre del taller:') !!}
-    {!! Form::text('nombre', null, ['class' => 'form-control', 'maxlength' => 255]) !!}
+    <label for="nombre">Nombre del taller:</label>
+    <input type="text" name="nombre" id="nombre" class="form-control" maxlength="255" value="{{ old('nombre', $taller->nombre ?? '') }}">
 </div>
 
 {{-- Categoria --}}
 <div class="form-group col-sm-4">
-    {!! Form::label('categoria_id', 'Categoría:') !!}
-    {!! Form::select('categoria_id', $categorias, null, [
-        'class' => 'form-control',
-        'placeholder' => 'Seleccionar...',
-    ]) !!}
+    <label for="categoria_id">Categoría:</label>
+    <select name="categoria_id" id="categoria_id" class="form-control">
+        <option value="">Seleccionar...</option>
+        @foreach ($categorias as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('categoria_id', $taller->categoria_id ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 </div>
 
 {{-- Publico --}}
 <div class="form-group col-sm-4">
-    {!! Form::label('publico_id', 'Público destinatario:') !!}
-    {!! Form::select('publico_id', $publicos, null, [
-        'class' => 'form-control',
-        'placeholder' => 'Seleccionar...',
-    ]) !!}
+    <label for="publico_id">Público destinatario:</label>
+    <select name="publico_id" id="publico_id" class="form-control">
+        <option value="">Seleccionar...</option>
+        @foreach ($publicos as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('publico_id', $taller->publico_id ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 </div>
 
 @if ($modoEdicion)
     {{-- Activo (solo se puede tocar desde editar, en el alta siempre nace activo) --}}
     <div class="form-group col-sm-4">
-        {!! Form::label('activo', 'Taller activo:') !!}
+        <label for="activo">Taller activo:</label>
         <div>
-            {!! Form::hidden('activo', 0) !!}
-            {!! Form::checkbox('activo', 1, null) !!} Activo
+            <input type="hidden" name="activo" value="0">
+            <input type="checkbox" name="activo" id="activo" value="1" @checked(old('activo', $taller->activo ?? false))> Activo
         </div>
     </div>
 @endif
 
 {{-- Descripcion --}}
 <div class="form-group col-sm-12 col-lg-12">
-    {!! Form::label('descripcion', 'Descripción:') !!}
-    {!! Form::textarea('descripcion', null, ['class' => 'form-control', 'rows' => 4]) !!}
+    <label for="descripcion">Descripción:</label>
+    <textarea name="descripcion" id="descripcion" class="form-control" rows="4" cols="50">{{ old('descripcion', $taller->descripcion ?? '') }}</textarea>
 </div>
 
 <div class="col-sm-12 mb-3">

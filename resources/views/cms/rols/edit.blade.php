@@ -17,7 +17,9 @@
 
         <div class="card">
 
-            {!! Form::model($rol, ['route' => ['rols.update', $rol->id], 'method' => 'patch']) !!}
+            <form method="POST" action="{{ route('rols.update', $rol->id) }}">
+            @csrf
+            @method('PATCH')
 
             <div class="card-body">
                 <div class="row">
@@ -26,11 +28,11 @@
             </div>
 
             <div class="card-footer">
-                {!! Form::submit('Guardar', ['class' => 'btn btn-primary']) !!}
+                <button type="submit" class="btn btn-primary">Guardar</button>
                 <a href="{{ route('rols.index') }}" class="btn btn-default">Cancelar</a>
             </div>
 
-            {!! Form::close() !!}
+            </form>
 
         </div>
     </div>

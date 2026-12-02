@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('cms.layouts.app')
 
 @section('content')
     <section class="content-header">
@@ -9,8 +9,8 @@
                 </div>
                 <div class="col-sm-6">
                     <a class="btn btn-default float-right"
-                       href="{{ route('situacionFinancieras.index') }}">
-                        Back
+                       href="{{ route('situacionFinanciera.index') }}">
+                        Volver
                     </a>
                 </div>
             </div>
@@ -21,7 +21,7 @@
         <div class="card">
             <div class="card-body">
                 <div class="row">
-                    @include('situacion_financieras.show_fields')
+                    @include('cms.situacion_financiera.show_fields')
                 </div>
             </div>
         </div>

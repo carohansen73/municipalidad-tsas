@@ -19,7 +19,9 @@
                     <td>{{ $situacionFinanciera->periodo }}</td>
                     <td>{{ $situacionFinanciera->titulo }}</td>
                     <td width="120">
-                        {!! Form::open(['route' => ['situacionFinanciera.destroy', $situacionFinanciera->id], 'method' => 'delete']) !!}
+                        <form method="POST" action="{{ route('situacionFinanciera.destroy', $situacionFinanciera->id) }}">
+                        @csrf
+                        @method('DELETE')
                         <div class='btn-group'>
                             {{-- <a href="{{ route('situacionFinancieras.show', [$situacionFinanciera->id]) }}"
                             class='btn btn-default btn-xs'>
@@ -32,10 +34,10 @@
                                 </a>
                             @endcan
                             @can('situacionFinanciera.destroy')
-                                {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Seguro que quiere eliminar el archivo?')"]) !!}
+                                <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Seguro que quiere eliminar el archivo?')"><i class="far fa-trash-alt"></i></button>
                             @endcan
                         </div>
-                        {!! Form::close() !!}
+                        </form>
                     </td>
                 </tr>
             @endforeach

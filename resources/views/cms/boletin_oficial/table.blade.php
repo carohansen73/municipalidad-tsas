@@ -29,7 +29,9 @@
                     </td>
 
                         <td class="text-center" width="120">
-                            {!! Form::open(['route' => ['boletinOficial.destroy', $boletinOficial->id], 'method' => 'delete']) !!}
+                            <form method="POST" action="{{ route('boletinOficial.destroy', $boletinOficial->id) }}">
+                            @csrf
+                            @method('DELETE')
                             <div class='btn-group'>
                                 @can('boletinOficial.edit')
                                     <a href="{{ route('boletinOficial.edit', [$boletinOficial->id]) }}" class='btn btn-default btn-xs'>
@@ -37,10 +39,10 @@
                                     </a>
                                 @endcan
                                 @can('boletinOficial.destroy')
-                                    {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                                    <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure?')"><i class="far fa-trash-alt"></i></button>
                                 @endcan
                             </div>
-                            {!! Form::close() !!}
+                            </form>
                         </td>
                     </tr>
                 @endforeach

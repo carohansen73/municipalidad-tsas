@@ -17,7 +17,9 @@
 
         <div class="card">
 
-            {!! Form::model($institucion, ['route' => ['instituciones.update', $institucion], 'method' => 'PUT']) !!}
+            <form method="POST" action="{{ route('instituciones.update', $institucion) }}">
+            @csrf
+            @method('PUT')
 
             <div class="card-body">
 
@@ -28,11 +30,11 @@
             </div>
 
             <div class="card-footer">
-                {!! Form::submit('Save', ['class' => 'btn btn-primary']) !!}
+                <button type="submit" class="btn btn-primary">Save</button>
                 <a href="{{ route('instituciones.index') }}" class="btn btn-default">Cancelar</a>
             </div>
 
-            {!! Form::close() !!}
+            </form>
 
         </div>
     </div>

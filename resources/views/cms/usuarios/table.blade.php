@@ -26,7 +26,9 @@
                     </td>
 
                     <td width="120">
-                        {!! Form::open(['route' => ['user.destroy', $user->id], 'method' => 'delete']) !!}
+                        <form method="POST" action="{{ route('user.destroy', $user->id) }}">
+                        @csrf
+                        @method('DELETE')
                         <div class='btn-group'>
                             {{-- <a href="{{ route('situacionFinancieras.show', [$situacionFinanciera->id]) }}"
                             class='btn btn-default btn-xs'>
@@ -38,10 +40,10 @@
                                 </a>
                             @endcan
                             @can('user.destroy')
-                                {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Seguro que quiere eliminar el usuario?')"]) !!}
+                                <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Seguro que quiere eliminar el usuario?')"><i class="far fa-trash-alt"></i></button>
                             @endcan
                         </div>
-                        {!! Form::close() !!}
+                        </form>
                     </td>
                 </tr>
             @endforeach

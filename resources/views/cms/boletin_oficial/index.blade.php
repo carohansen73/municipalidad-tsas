@@ -34,7 +34,8 @@
                 @if(isset($template) && $template == 'filtro')
 
 
-                    {{-- {!! Form::open( ['route' => ['boletinOficial.indexFiltered']]) !!} --}}
+                    {{-- <form method="POST" action="{{ route('boletinOficial.indexFiltered') }}">
+                    @csrf --}}
                     <div class="card-body">
                         <div class="row">
                             @include('cms.boletin_oficial.index_filtro')
@@ -42,11 +43,11 @@
                     </div>
 
                     {{-- <div class="card-footer">
-                        {!! Form::submit('Save', ['class' => 'btn btn-primary']) !!}
+                        <button type="submit" class="btn btn-primary">Save</button>
                         <a href="{{ route('eventos.index') }}" class="btn btn-default">Cancel</a>
                     </div>
 
-                    {!! Form::close() !!} --}}
+                    </form> --}}
 
 
                 @else

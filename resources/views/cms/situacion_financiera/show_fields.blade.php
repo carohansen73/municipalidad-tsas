@@ -1,30 +1,30 @@
 <!-- Nombre Field -->
 <div class="col-sm-12">
-    {!! Form::label('nombre', 'Nombre:') !!}
+    <label for="nombre">Nombre:</label>
     <p>{{ $situacionFinanciera->nombre }}</p>
 </div>
 
 <!-- Area Field -->
 <div class="col-sm-12">
-    {!! Form::label('area', 'Area:') !!}
+    <label for="area">Area:</label>
     <p>{{ $situacionFinanciera->area }}</p>
 </div>
 
 <!-- Anio Field -->
 <div class="col-sm-12">
-    {!! Form::label('anio', 'Anio:') !!}
+    <label for="anio">Anio:</label>
     <p>{{ $situacionFinanciera->anio }}</p>
 </div>
 
 <!-- Periodo Field -->
 <div class="col-sm-12">
-    {!! Form::label('periodo', 'Periodo:') !!}
+    <label for="periodo">Periodo:</label>
     <p>{{ $situacionFinanciera->periodo }}</p>
 </div>
 
 <!-- Titulo Field -->
 <div class="col-sm-12">
-    {!! Form::label('titulo', 'Titulo:') !!}
+    <label for="titulo">Titulo:</label>
     <p>{{ $situacionFinanciera->titulo }}</p>
 </div>
 

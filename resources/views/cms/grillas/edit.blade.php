@@ -17,7 +17,9 @@
 
         <div class="card">
 
-            {!! Form::model($grilla, ['route' => ['grillas.update', $grilla->id], 'method' => 'patch']) !!}
+            <form method="POST" action="{{ route('grillas.update', $grilla->id) }}">
+            @csrf
+            @method('PATCH')
 
             <div class="card-body">
                 <div class="row">
@@ -26,11 +28,11 @@
             </div>
 
             <div class="card-footer">
-                {!! Form::submit('Save', ['class' => 'btn btn-primary']) !!}
+                <button type="submit" class="btn btn-primary">Save</button>
                 <a href="{{ route('grillas.index') }}" class="btn btn-default">Cancel</a>
             </div>
 
-            {!! Form::close() !!}
+            </form>
 
         </div>
     </div>

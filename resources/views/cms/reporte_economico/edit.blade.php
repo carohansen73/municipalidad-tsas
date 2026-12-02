@@ -17,7 +17,9 @@
 
         <div class="card">
 
-            {!! Form::model($reporteEconomico, ['route' => ['reporteEconomico.update', $reporteEconomico->id], 'method' => 'patch','files' => true]) !!}
+            <form method="POST" action="{{ route('reporteEconomico.update', $reporteEconomico->id) }}" enctype="multipart/form-data">
+            @csrf
+            @method('PATCH')
 
             <div class="card-body">
                 <div class="row">
@@ -26,11 +28,11 @@
             </div>
 
             <div class="card-footer">
-                {!! Form::submit('Guardar', ['class' => 'btn btn-primary']) !!}
+                <button type="submit" class="btn btn-primary">Guardar</button>
                 <a href="{{ route('reporteEconomico.index') }}" class="btn btn-default">Cancelar</a>
             </div>
 
-            {!! Form::close() !!}
+            </form>
 
         </div>
     </div>

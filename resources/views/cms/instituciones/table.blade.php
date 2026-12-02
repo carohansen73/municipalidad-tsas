@@ -17,7 +17,9 @@
                 <td>{{ $institucion->telefono ?? '-' }}</td>
                 <td>{{ $institucion->actividades_count }}</td>
                 <td>
-                    {!! Form::open(['route' => ['instituciones.destroy', $institucion], 'method' => 'delete']) !!}
+                    <form method="POST" action="{{ route('instituciones.destroy', $institucion) }}">
+                    @csrf
+                    @method('DELETE')
                     <div class="btn-group">
                         @can('instituciones.edit')
                             <a href="{{ route('instituciones.edit', $institucion) }}" class="btn btn-default btn-xs">
@@ -25,14 +27,10 @@
                             </a>
                         @endcan
                         @can('instituciones.destroy')
-                            {!! Form::button('<i class="far fa-trash-alt"></i>', [
-                                'type' => 'submit',
-                                'class' => 'btn btn-danger btn-xs',
-                                'onclick' => "return confirm('¿Eliminar esta institución? Esta acción no se puede deshacer.')",
-                            ]) !!}
+                            <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('¿Eliminar esta institución? Esta acción no se puede deshacer.')"><i class="far fa-trash-alt"></i></button>
                         @endcan
                     </div>
-                    {!! Form::close() !!}
+                    </form>
                 </td>
             </tr>
         @endforeach

@@ -30,7 +30,9 @@
                 <td>{{ \Carbon\Carbon::parse($evento->fecha_inicio)->format('Y-m-d')}}</td>
                 <td>{{ \Carbon\Carbon::parse($evento->fecha_fin)->format('Y-m-d')}}</td>
                     <td class="text-center" width="120">
-                        {!! Form::open(['route' => ['eventos.destroy', $evento->id], 'method' => 'delete']) !!}
+                        <form method="POST" action="{{ route('eventos.destroy', $evento->id) }}">
+                        @csrf
+                        @method('DELETE')
                         <div class='btn-group'>
                             @can('eventos.edit')
                                 <a href="{{ route('eventos.edit', [$evento->id]) }}" class='btn btn-default btn-sm'>
@@ -38,10 +40,10 @@
                                 </a>
                             @endcan
                             @can('eventos.destroy')
-                                {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-sm', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')"><i class="far fa-trash-alt"></i></button>
                             @endcan
                         </div>
-                        {!! Form::close() !!}
+                        </form>
                     </td>
                 </tr>
             @endforeach

@@ -11,22 +11,19 @@
 
 {{-- Titulo --}}
 <div class="form-group col-sm-12">
-    {!! Form::label('titulo', 'Titulo:') !!}
-    {!! Form::text('titulo', null, [
-        'class' => 'form-control',
-        'maxlength' => 30
-    ]) !!}
+    <label for="titulo">Titulo:</label>
+    <input type="text" name="titulo" id="titulo" class="form-control" maxlength="30" value="{{ old('titulo', $licitacion->titulo ?? '') }}">
 </div>
 
 <!-- Descripcion  -->
 <div class="form-group col-sm-12 col-lg-12">
 
-    {!! Form::label('descripcion', 'Descripcion:') !!}
+    <label for="descripcion">Descripcion:</label>
     <div class="alert alert-info">
         En este ítem debe cargarse toda la información relacionada a las licitaciones,
         incluyendo: Tipos de licitación(fogones, kioscos, etc.), valores, fechas,etc.
     </div>
-    {!! Form::textarea('descripcion', null, ['class' => 'form-control', 'id'=>"descripcion"]) !!}
+    <textarea name="descripcion" class="form-control" id="descripcion" cols="50" rows="10">{{ old('descripcion', $licitacion->descripcion ?? '') }}</textarea>
 </div>
 
 @push('page_scripts')

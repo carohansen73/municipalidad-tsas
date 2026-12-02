@@ -25,27 +25,23 @@
 
 {{-- Año de la edición --}}
 <div class="form-group col-sm-4">
-    {!! Form::label('edicion_anio', 'Año de la edición:') !!}
-    {!! Form::number('edicion_anio', null, [
-        'class' => 'form-control',
-        'min' => 2000,
-        'max' => date('Y') + 1
-    ]) !!}
+    <label for="edicion_anio">Año de la edición:</label>
+    <input type="number" name="edicion_anio" id="edicion_anio" class="form-control" min="2000" max="{{ date('Y') + 1 }}" value="{{ old('edicion_anio', $tickets->edicion_anio ?? '') }}">
 </div>
 
 {{-- Activa --}}
 <div class="form-group col-sm-4">
-    {!! Form::label('activa', 'Edición activa:') !!}
+    <label for="activa">Edición activa:</label>
     <div>
-        {!! Form::hidden('activa', 0) !!}
-        {!! Form::checkbox('activa', 1, null) !!} Activa
+        <input type="hidden" name="activa" value="0">
+        <input type="checkbox" name="activa" id="activa" value="1" @checked(old('activa', $tickets->activa ?? false))> Activa
     </div>
 </div>
 
 <!-- Descripcion  -->
 <div class="form-group col-sm-12 col-lg-12">
-    {!! Form::label('descripcion', 'Descripcion:') !!}
-    {!! Form::textarea('descripcion', null, ['class' => 'form-control', 'id'=>"descripcion"]) !!}
+    <label for="descripcion">Descripcion:</label>
+    <textarea name="descripcion" class="form-control" id="descripcion" cols="50" rows="10">{{ old('descripcion', $tickets->descripcion ?? '') }}</textarea>
 </div>
 
 
@@ -57,45 +53,34 @@
 
 {{-- Estado venta presencial --}}
 <div class="form-group col-sm-6">
-    {!! Form::label('estado_venta_presencial', 'Estado venta presencial:') !!}
-    {!! Form::select(
-        'estado_venta_presencial',
-        [
+    <label for="estado_venta_presencial">Estado venta presencial:</label>
+    <select name="estado_venta_presencial" id="estado_venta_presencial" class="form-control">
+        @foreach ([
             'proximamente' => 'Próximamente',
             'activa' => 'Activa',
             'finalizada' => 'Finalizada'
-        ],
-        null,
-        ['class' => 'form-control']
-    ) !!}
+        ] as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('estado_venta_presencial', $tickets->estado_venta_presencial ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 </div>
 
 {{-- Fecha inicio presencial --}}
 <div class="form-group col-sm-6">
-    {!! Form::label('fecha_inicio_presencial', 'Fecha inicio venta presencial:') !!}
-    {!! Form::text('fecha_inicio_presencial', null, [
-        'class' => 'form-control',
-        'id' => 'fecha_inicio_presencial'
-    ]) !!}
+    <label for="fecha_inicio_presencial">Fecha inicio venta presencial:</label>
+    <input type="text" name="fecha_inicio_presencial" class="form-control" id="fecha_inicio_presencial" value="{{ old('fecha_inicio_presencial', $tickets->fecha_inicio_presencial ?? '') }}">
 </div>
 
 {{-- Lugar presencial --}}
 <div class="form-group col-sm-12">
-    {!! Form::label('lugar_presencial', 'Lugar de venta presencial:') !!}
-    {!! Form::text('lugar_presencial', null, [
-        'class' => 'form-control',
-        'maxlength' => 191
-    ]) !!}
+    <label for="lugar_presencial">Lugar de venta presencial:</label>
+    <input type="text" name="lugar_presencial" id="lugar_presencial" class="form-control" maxlength="191" value="{{ old('lugar_presencial', $tickets->lugar_presencial ?? '') }}">
 </div>
 
 {{-- Horarios presencial --}}
 <div class="form-group col-sm-12">
-    {!! Form::label('horarios_presencial', 'Horarios venta presencial:') !!}
-    {!! Form::textarea('horarios_presencial', null, [
-        'class' => 'form-control',
-        'rows' => 4,
-        'id' => 'horarios_presencial'
-    ]) !!}
+    <label for="horarios_presencial">Horarios venta presencial:</label>
+    <textarea name="horarios_presencial" class="form-control" rows="4" id="horarios_presencial" cols="50">{{ old('horarios_presencial', $tickets->horarios_presencial ?? '') }}</textarea>
 </div>
 
 <div class="col-sm-12 mb-3">
@@ -105,35 +90,28 @@
 
 {{-- Estado venta online --}}
 <div class="form-group col-sm-6">
-    {!! Form::label('estado_venta_online', 'Estado venta online:') !!}
-    {!! Form::select(
-        'estado_venta_online',
-        [
+    <label for="estado_venta_online">Estado venta online:</label>
+    <select name="estado_venta_online" id="estado_venta_online" class="form-control">
+        @foreach ([
             'proximamente' => 'Próximamente',
             'activa' => 'Activa',
             'finalizada' => 'Finalizada'
-        ],
-        null,
-        ['class' => 'form-control']
-    ) !!}
+        ] as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('estado_venta_online', $tickets->estado_venta_online ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 </div>
 
 {{-- Fecha inicio online --}}
 <div class="form-group col-sm-6">
-    {!! Form::label('fecha_inicio_online', 'Fecha inicio venta online:') !!}
-    {!! Form::text('fecha_inicio_online', null, [
-        'class' => 'form-control',
-        'id' => 'fecha_inicio_online'
-    ]) !!}
+    <label for="fecha_inicio_online">Fecha inicio venta online:</label>
+    <input type="text" name="fecha_inicio_online" class="form-control" id="fecha_inicio_online" value="{{ old('fecha_inicio_online', $tickets->fecha_inicio_online ?? '') }}">
 </div>
 
 {{-- URL venta online --}}
 <div class="form-group col-sm-12">
-    {!! Form::label('url_venta_online', 'URL boletería online:') !!}
-    {!! Form::text('url_venta_online', null, [
-        'class' => 'form-control',
-        'placeholder' => 'https://'
-    ]) !!}
+    <label for="url_venta_online">URL boletería online:</label>
+    <input type="text" name="url_venta_online" id="url_venta_online" class="form-control" placeholder="https://" value="{{ old('url_venta_online', $tickets->url_venta_online ?? '') }}">
 </div>
 
 <div class="col-sm-12 mb-3">
@@ -143,19 +121,14 @@
 
 {{-- WhatsApp --}}
 <div class="form-group col-sm-6">
-    {!! Form::label('whatsapp', 'WhatsApp consultas:') !!}
-    {!! Form::text('whatsapp', null, [
-        'class' => 'form-control',
-        'placeholder' => '2983-417777'
-    ]) !!}
+    <label for="whatsapp">WhatsApp consultas:</label>
+    <input type="text" name="whatsapp" id="whatsapp" class="form-control" placeholder="2983-417777" value="{{ old('whatsapp', $tickets->whatsapp ?? '') }}">
 </div>
 
 {{-- Email --}}
 <div class="form-group col-sm-6">
-    {!! Form::label('email', 'Email consultas:') !!}
-    {!! Form::email('email', null, [
-        'class' => 'form-control'
-    ]) !!}
+    <label for="email">Email consultas:</label>
+    <input type="email" name="email" id="email" class="form-control" value="{{ old('email', $tickets->email ?? '') }}">
 </div>
 
 

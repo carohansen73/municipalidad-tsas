@@ -11,7 +11,9 @@
             <tr>
                 <td>{{ $categoria->nombre }}</td>
                 <td width="120">
-                    {!! Form::open(['route' => ['categorias.destroy', $categoria->id], 'method' => 'delete']) !!}
+                    <form method="POST" action="{{ route('categorias.destroy', $categoria->id) }}">
+                    @csrf
+                    @method('DELETE')
                     <div class='btn-group'>
                         {{-- <a href="{{ route('categorias.show', [$categoria->id]) }}"
                            class='btn btn-default btn-xs'>
@@ -23,10 +25,10 @@
                             </a>
                         @endcan
                         @can('categorias.destroy')
-                            {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Esta seguro que desea elimiar?')"]) !!}
+                            <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Esta seguro que desea elimiar?')"><i class="far fa-trash-alt"></i></button>
                         @endcan
                     </div>
-                    {!! Form::close() !!}
+                    </form>
                 </td>
             </tr>
         @endforeach

@@ -17,7 +17,8 @@
 
         <div class="card">
 
-            {!! Form::open(['route' => 'grillas.store']) !!}
+            <form method="POST" action="{{ route('grillas.store') }}">
+            @csrf
 
             <div class="card-body">
 
@@ -28,11 +29,11 @@
             </div>
 
             <div class="card-footer">
-                {!! Form::submit('Save', ['class' => 'btn btn-primary']) !!}
+                <button type="submit" class="btn btn-primary">Save</button>
                 <a href="{{ route('grillas.index') }}" class="btn btn-default">Cancel</a>
             </div>
 
-            {!! Form::close() !!}
+            </form>
 
         </div>
     </div>

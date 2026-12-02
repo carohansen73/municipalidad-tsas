@@ -1,33 +1,45 @@
 <!-- Titulo Field -->
 <div class="form-group col-sm-12 col-lg-12">
-    {!! Form::label('titulo', 'Titulo:') !!}
-    {!! Form::text('titulo', null, ['class' => 'form-control']) !!}
+    <label for="titulo">Titulo:</label>
+    <input type="text" name="titulo" id="titulo" class="form-control" value="{{ old('titulo', $reporteEconomico->titulo ?? '') }}">
 </div>
 
 <!-- Periodo Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('periodo', 'Periodo:') !!}
-    {!! Form::select('periodo',$periodos, null, ['class' => 'form-control']) !!}
+    <label for="periodo">Periodo:</label>
+    <select name="periodo" id="periodo" class="form-control">
+        @foreach ($periodos as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('periodo', $reporteEconomico->periodo ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 </div>
 
 <!-- Anio Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('anio', 'Anio:') !!}
-    {!! Form::select('anio', $anios,null, ['class' => 'form-control']) !!}
+    <label for="anio">Anio:</label>
+    <select name="anio" id="anio" class="form-control">
+        @foreach ($anios as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('anio', $reporteEconomico->anio ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 
 </div>
 
 <!-- Sector Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('sector', 'Sector:') !!}
-    {!! Form::select('sector',$areas, null, ['class' => 'form-control']) !!}
+    <label for="sector">Sector:</label>
+    <select name="sector" id="sector" class="form-control">
+        @foreach ($areas as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('sector', $reporteEconomico->sector ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 </div>
 
 <!-- Archivo Field -->
 <div class="form-group col-sm-12 col-lg-12">
     <div div class="custom-file">
-        {!! Form::label('nombre_arch', 'cargar archivo:',['class'=>'custom-file-label']) !!}
-        {!! Form::file('nombre_arch',['class' => 'custom-file-input ','accept'=>"application/pdf" ]) !!}
+        <label for="nombre_arch" class="custom-file-label">cargar archivo:</label>
+        <input type="file" name="nombre_arch" id="nombre_arch" class="custom-file-input " accept="application/pdf">
     </div>
 </div>
 

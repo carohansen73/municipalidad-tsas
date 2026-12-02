@@ -16,7 +16,8 @@
 
         <div class="card">
 
-            {!! Form::open(['route' => 'noticias.store','files' => true]) !!}
+            <form method="POST" action="{{ route('noticias.store') }}" enctype="multipart/form-data">
+            @csrf
 
             <div class="card-body">
 
@@ -27,11 +28,11 @@
             </div>
 
             <div class="card-footer">
-                {!! Form::submit('Guardar', ['class' => 'btn btn-primary']) !!}
+                <button type="submit" class="btn btn-primary">Guardar</button>
                 <a href="{{ route('noticias.index') }}" class="btn btn-default">Cancelar</a>
             </div>
 
-            {!! Form::close() !!}
+            </form>
 
         </div>
     </div>

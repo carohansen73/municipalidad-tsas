@@ -1,42 +1,42 @@
 <!-- Seccion Id Field -->
 <div class="col-sm-12">
-    {!! Form::label('seccion_id', 'Seccion Id:') !!}
+    <label for="seccion_id">Seccion Id:</label>
     <p>{{ $seccionInformacion->seccion_id }}</p>
 </div>
 
 <!-- Titulo Field -->
 <div class="col-sm-12">
-    {!! Form::label('titulo', 'Titulo:') !!}
+    <label for="titulo">Titulo:</label>
     <p>{{ $seccionInformacion->titulo }}</p>
 </div>
 
 <!-- Informacion Field -->
 <div class="col-sm-12">
-    {!! Form::label('informacion', 'Informacion:') !!}
+    <label for="informacion">Informacion:</label>
     <p>{{ $seccionInformacion->informacion }}</p>
 </div>
 
 <!-- Img Portada Field -->
 <div class="col-sm-12">
-    {!! Form::label('img_portada', 'Img Portada:') !!}
+    <label for="img_portada">Img Portada:</label>
     <p>{{ $seccionInformacion->img_portada }}</p>
 </div>
 
 <!-- Img 2 Field -->
 <div class="col-sm-12">
-    {!! Form::label('img_2', 'Img 2:') !!}
+    <label for="img_2">Img 2:</label>
     <p>{{ $seccionInformacion->img_2 }}</p>
 </div>
 
 <!-- Img 3 Field -->
 <div class="col-sm-12">
-    {!! Form::label('img_3', 'Img 3:') !!}
+    <label for="img_3">Img 3:</label>
     <p>{{ $seccionInformacion->img_3 }}</p>
 </div>
 
 <!-- Img 4 Field -->
 <div class="col-sm-12">
-    {!! Form::label('img_4', 'Img 4:') !!}
+    <label for="img_4">Img 4:</label>
     <p>{{ $seccionInformacion->img_4 }}</p>
 </div>
 

@@ -47,7 +47,8 @@ class RolController extends AppBaseController
 
         $rol = Role::create($input);
 
-        $rol->syncPermissions($request->permissions);
+        // Spatie v6: los ids tienen que ser enteros; un string se interpreta como nombre de permiso
+        $rol->syncPermissions(array_map('intval', $request->input('permissions', [])));
 
         Flash::success('El rol se guardo correctamente.');
 
@@ -109,7 +110,8 @@ class RolController extends AppBaseController
         $this->authorize('update', $rol);
 
         //$rol->update($request->all());
-        $rol->syncPermissions($request->permissions);
+        // Spatie v6: los ids tienen que ser enteros; un string se interpreta como nombre de permiso
+        $rol->syncPermissions(array_map('intval', $request->input('permissions', [])));
         Flash::success('El rol se guardo correctamente.');
 
         return redirect(route('rols.index'));

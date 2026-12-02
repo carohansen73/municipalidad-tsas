@@ -17,11 +17,9 @@
 
         <div class="card">
 
-           {!! Form::model($licitacion, [
-                'route' => ['licitaciones.update', $licitacion],
-                'method' => 'patch',
-                'files' => true
-            ]) !!}
+           <form method="POST" action="{{ route('licitaciones.update', $licitacion) }}" enctype="multipart/form-data">
+           @csrf
+           @method('PATCH')
 
             <div class="card-body">
                 <div class="row">
@@ -31,11 +29,11 @@
             </div>
 
             <div class="card-footer">
-                {!! Form::submit('Guardar', ['class' => 'btn btn-primary']) !!}
+                <button type="submit" class="btn btn-primary">Guardar</button>
                 <a href="{{ route('licitaciones.index') }}" class="btn btn-default">Cancelar</a>
             </div>
 
-            {!! Form::close() !!}
+            </form>
 
 
 

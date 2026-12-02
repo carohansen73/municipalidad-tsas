@@ -36,7 +36,9 @@
 
                 </td>
                     <td width="120">
-                        {!! Form::open(['route' => ['lineUps.destroy', $lineUp->id], 'method' => 'delete']) !!}
+                        <form method="POST" action="{{ route('lineUps.destroy', $lineUp->id) }}">
+                        @csrf
+                        @method('DELETE')
                         <div class='btn-group'>
                             <a href="{{ route('lineUps.show', [$lineUp->id]) }}"
                             class='btn btn-default btn-xs'>
@@ -49,10 +51,10 @@
                             </a>
                             @endcan
                             @can('lineUps.destroy')
-                            {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                            <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure?')"><i class="far fa-trash-alt"></i></button>
                             @endcan
                         </div>
-                        {!! Form::close() !!}
+                        </form>
                     </td>
                 </tr>
             @endforeach

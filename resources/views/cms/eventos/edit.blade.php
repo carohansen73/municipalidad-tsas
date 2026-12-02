@@ -17,7 +17,9 @@
 
         <div class="card">
 
-            {!! Form::model($evento, ['route' => ['eventos.update', $evento->id],'files' => true, 'method' => 'patch']) !!}
+            <form method="POST" action="{{ route('eventos.update', $evento->id) }}" enctype="multipart/form-data">
+            @csrf
+            @method('PATCH')
 
 
 
@@ -28,11 +30,11 @@
             </div>
 
             <div class="card-footer">
-                {!! Form::submit('Guardar', ['class' => 'btn btn-primary']) !!}
+                <button type="submit" class="btn btn-primary">Guardar</button>
                 <a href="{{ route('eventos.index') }}" class="btn btn-default">Cancelar</a>
             </div>
 
-            {!! Form::close() !!}
+            </form>
 
         </div>
     </div>

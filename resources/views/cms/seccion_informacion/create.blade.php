@@ -17,7 +17,8 @@
 
         <div class="card">
 
-            {!! Form::open(['route' => 'seccionInformacion.store']) !!}
+            <form method="POST" action="{{ route('seccionInformacion.store') }}">
+            @csrf
 
             <div class="card-body">
 
@@ -28,11 +29,11 @@
             </div>
 
             <div class="card-footer">
-                {!! Form::submit('Guardar', ['class' => 'btn btn-primary']) !!}
+                <button type="submit" class="btn btn-primary">Guardar</button>
                 <a href="{{ route('seccionInformacion.index') }}" class="btn btn-default">Cancelar</a>
             </div>
 
-            {!! Form::close() !!}
+            </form>
 
         </div>
     </div>

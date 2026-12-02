@@ -12,14 +12,14 @@
 
 <!-- Titulo Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('titulo', 'Titulo:') !!}
-    {!! Form::text('titulo', null, ['class' => 'form-control','maxlength' => 191,'maxlength' => 191]) !!}
+    <label for="titulo">Titulo:</label>
+    <input type="text" name="titulo" id="titulo" class="form-control" maxlength="191" value="{{ old('titulo', $convocatorias->titulo ?? '') }}">
 </div>
 
 <!-- Descripcion Field -->
 <div class="form-group col-sm-12 col-lg-12">
-    {!! Form::label('descripcion', 'Descripcion:') !!}
-    {!! Form::textarea('descripcion', null, ['class' => 'form-control', 'id'=>"descripcion"]) !!}
+    <label for="descripcion">Descripcion:</label>
+    <textarea name="descripcion" class="form-control" id="descripcion" cols="50" rows="10">{{ old('descripcion', $convocatorias->descripcion ?? '') }}</textarea>
 </div>
 
 @push('page_scripts')
@@ -38,14 +38,14 @@
 
 <!-- Telefono Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('telefono', 'Telefono:') !!}
-    {!! Form::text('telefono', null, ['class' => 'form-control','maxlength' => 30,'maxlength' => 30]) !!}
+    <label for="telefono">Telefono:</label>
+    <input type="text" name="telefono" id="telefono" class="form-control" maxlength="30" value="{{ old('telefono', $convocatorias->telefono ?? '') }}">
 </div>
 
 <!-- Email Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('email', 'Email:') !!}
-    {!! Form::email('email', null, ['class' => 'form-control','maxlength' => 100,'maxlength' => 100]) !!}
+    <label for="email">Email:</label>
+    <input type="email" name="email" id="email" class="form-control" maxlength="100" value="{{ old('email', $convocatorias->email ?? '') }}">
 </div>
 
 
@@ -56,8 +56,8 @@
     <div class="custom-file">
 
 
-        {!! Form::label('archivo', 'Cargar archivo',['class'=>'custom-file-label']) !!}
-        {!!Form::file('archivo',['class' => 'custom-file-input form-control','accept'=>"application/pdf" ])!!}
+        <label for="archivo" class="custom-file-label">Cargar archivo</label>
+        <input type="file" name="archivo" id="archivo" class="custom-file-input form-control" accept="application/pdf">
         <p class="help-block"> Adjuntar únicamente un PDF con información o reglamentos.</p>
 
     </div>
@@ -65,14 +65,14 @@
 
 <!-- link Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('link', 'Enlace de inscripción online:') !!}
-    {!! Form::text('link', null, ['class' => 'form-control','maxlength' => 100,'maxlength' => 100]) !!}
+    <label for="link">Enlace de inscripción online:</label>
+    <input type="text" name="link" id="link" class="form-control" maxlength="100" value="{{ old('link', $convocatorias->link ?? '') }}">
     <p class="help-block">Ingresar únicamente el enlace de inscripción online.</p>
 </div>
 
 <!-- Img Field -->
 <div class="form-group col-sm-12">
-    {!! Form::label('img', 'Foto') !!}
+    <label for="img">Foto</label>
     <div class="input-group">
         <span class="input-group-btn">
             <span class="btn btn-primary" onclick="$(this).parent().find('input[type=file]').click();">Seleccionar</span>

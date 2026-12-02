@@ -12,34 +12,42 @@
 
 <!-- Nombre Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('nombre', 'Nombre:') !!}
-    {!! Form::text('nombre', null, ['class' => 'form-control','maxlength' => 180,'maxlength' => 180]) !!}
+    <label for="nombre">Nombre:</label>
+    <input type="text" name="nombre" id="nombre" class="form-control" maxlength="180" value="{{ old('nombre', $evento->nombre ?? '') }}">
 </div>
 
 <!-- Seccion Id Field -->
 <div class="form-group col-lg-3 col-sm-6 ps-0">
-    {!! Form::label('seccion_id', 'Seccion:') !!}
-    {!!Form::select('seccion_id', $secciones,null,['class' => 'form-control '])!!}
+    <label for="seccion_id">Seccion:</label>
+    <select name="seccion_id" id="seccion_id" class="form-control ">
+        @foreach ($secciones as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('seccion_id', $evento->seccion_id ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 </div>
 
 <!-- Seccion Id Field -->
 <div class="form-group col-lg-3 col-sm-6 ps-0">
-    {!! Form::label('categoria_id', 'Categoria:') !!}
-    {!!Form::select('categoria_id', $categorias,null,['class' => 'form-control '])!!}
+    <label for="categoria_id">Categoria:</label>
+    <select name="categoria_id" id="categoria_id" class="form-control ">
+        @foreach ($categorias as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('categoria_id', $evento->categoria_id ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 </div>
 
     <!-- Descripcion Field -->
 <div class="form-group col-sm-12 col-lg-12">
-    {!! Form::label('descripcion', 'Descripcion:') !!}
-    {!! Form::textarea('descripcion', null, ['class' => 'form-control','id'=>"descripcion"]) !!}
+    <label for="descripcion">Descripcion:</label>
+    <textarea name="descripcion" class="form-control" id="descripcion" cols="50" rows="10">{{ old('descripcion', $evento->descripcion ?? '') }}</textarea>
 </div>
 
 
 <!-- Fecha Inicio Field -->
 <div class="row form-group col-sm-12">
     <div class="form-group col-sm-6">
-        {!! Form::label('fecha_inicio', 'Fecha Inicio:') !!}
-        {!! Form::text('fecha_inicio', null, ['class' => 'form-control','id'=>'fecha_inicio']) !!}
+        <label for="fecha_inicio">Fecha Inicio:</label>
+        <input type="text" name="fecha_inicio" class="form-control" id="fecha_inicio" value="{{ old('fecha_inicio', $evento->fecha_inicio ?? '') }}">
     </div>
 
 
@@ -71,8 +79,8 @@
 
     <!-- Fecha Fin Field -->
     <div class="form-group col-sm-6">
-        {!! Form::label('fecha_fin', 'Fecha Fin:') !!}
-        {!! Form::text('fecha_fin', null, ['class' => 'form-control','id'=>'fecha_fin']) !!}
+        <label for="fecha_fin">Fecha Fin:</label>
+        <input type="text" name="fecha_fin" class="form-control" id="fecha_fin" value="{{ old('fecha_fin', $evento->fecha_fin ?? '') }}">
     </div>
 
 
@@ -81,14 +89,14 @@
 
 {{-- <div class="form-group col-sm-12">
     <div class="custom-file">
-        {!! Form::label('img', 'Cargar imagen:',['class'=>'custom-file-label']) !!}
-        {!!Form::file('img',['class' => 'custom-file-input ','id'=>'img'])!!}
+        <label for="img" class="custom-file-label">Cargar imagen:</label>
+        <input type="file" name="img" class="custom-file-input " id="img">
     </div>
 </div> --}}
 
 
 <div class="form-group col-sm-12">
-    {!! Form::label('img', 'Foto del evento*') !!}
+    <label for="img">Foto del evento*</label>
     <div class="input-group">
         <span class="input-group-btn">
             <span class="btn btn-primary" onclick="$(this).parent().find('input[type=file]').click();">Seleccionar</span>

@@ -41,7 +41,8 @@ class PermissionController extends Controller
         ]);
 
         if ($request->filled('roles')) {
-            $permission->syncRoles($request->roles);
+            // Spatie v6: los ids tienen que ser enteros; un string se interpreta como nombre de rol
+            $permission->syncRoles(array_map('intval', $request->roles));
         }
 
         // 🔴 MUY IMPORTANTE

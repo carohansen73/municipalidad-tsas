@@ -19,7 +19,9 @@
             <td>{{ $convocatorias->email }}</td>
             <td>{{ $convocatorias->img }}</td>
                 <td width="120">
-                    {!! Form::open(['route' => ['convocatorias.destroy', $convocatorias->id], 'method' => 'delete']) !!}
+                    <form method="POST" action="{{ route('convocatorias.destroy', $convocatorias->id) }}">
+                    @csrf
+                    @method('DELETE')
                     <div class='btn-group'>
                         <a href="{{ route('convocatorias.show', [$convocatorias->id]) }}"
                            class='btn btn-default btn-xs'>
@@ -32,10 +34,10 @@
                         </a>
                         @endcan
                         @can('convocatorias.destroy')
-                        {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                        <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('Are you sure?')"><i class="far fa-trash-alt"></i></button>
                         @endcan
                     </div>
-                    {!! Form::close() !!}
+                    </form>
                 </td>
             </tr>
         @endforeach

@@ -25,7 +25,9 @@
                     @endif
                 </td>
                 <td>
-                    {!! Form::open(['route' => ['talleres.destroy', $taller], 'method' => 'delete']) !!}
+                    <form method="POST" action="{{ route('talleres.destroy', $taller) }}">
+                    @csrf
+                    @method('DELETE')
                     <div class="btn-group">
                         @can('talleres.edit')
                             <a href="{{ route('talleres.edit', $taller) }}" class="btn btn-default btn-xs">
@@ -33,14 +35,10 @@
                             </a>
                         @endcan
                         @can('talleres.destroy')
-                            {!! Form::button('<i class="far fa-trash-alt"></i>', [
-                                'type' => 'submit',
-                                'class' => 'btn btn-danger btn-xs',
-                                'onclick' => "return confirm('¿Eliminar este taller y todos sus lugares y horarios? Esta acción no se puede deshacer.')",
-                            ]) !!}
+                            <button type="submit" class="btn btn-danger btn-xs" onclick="return confirm('¿Eliminar este taller y todos sus lugares y horarios? Esta acción no se puede deshacer.')"><i class="far fa-trash-alt"></i></button>
                         @endcan
                     </div>
-                    {!! Form::close() !!}
+                    </form>
                 </td>
             </tr>
         @endforeach

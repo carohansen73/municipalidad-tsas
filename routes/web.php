@@ -23,7 +23,21 @@ use App\Http\Controllers\TallerController;
 */
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
 
-Route::post('/csp-report', [CspReportController::class, 'store'])->name('csp.report');
+// Endpoint técnico sin estado: los reportes los manda el navegador solo, así que
+// no debe iniciar sesión ni setear cookies (si lo hace, puede pisar la cookie de
+// sesión real del usuario y desloguearlo de forma intermitente). El throttle evita
+// que cualquiera lo use para llenar el disco con logs.
+Route::post('/csp-report', [CspReportController::class, 'store'])
+    ->withoutMiddleware([
+        \App\Http\Middleware\EncryptCookies::class,
+        \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \App\Http\Middleware\VerifyCsrfToken::class,
+        \App\Http\Middleware\SecurityHeaders::class,
+    ])
+    ->middleware('throttle:300,1')
+    ->name('csp.report');
 
 Route::get('/', function () {
     return view('home.home');

@@ -1,18 +1,18 @@
 <!-- Artista Field -->
 <div class="col-sm-12">
-    {!! Form::label('artista', 'Artista:') !!}
+    <label for="artista">Artista:</label>
     <p>{{ $lineUp->artista }}</p>
 </div>
 
 <!-- Fecha Field -->
 <div class="col-sm-12">
-    {!! Form::label('fecha', 'Fecha:') !!}
+    <label for="fecha">Fecha:</label>
     <p>{{ $lineUp->fecha }}</p>
 </div>
 
 <!-- Img Field -->
 <div class="col-sm-12">
-    {!! Form::label('img', 'Img:') !!}
+    <label for="img">Img:</label>
     <p>{{ $lineUp->img }}</p>
 </div>
 

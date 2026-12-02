@@ -1,42 +1,54 @@
 
 <!-- Titulo Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('titulo', 'Titulo:') !!}
-    {!! Form::text('titulo', null, ['class' => 'form-control','maxlength' => 45,'maxlength' => 45]) !!}
+    <label for="titulo">Titulo:</label>
+    <input type="text" name="titulo" id="titulo" class="form-control" maxlength="45" value="{{ old('titulo', $boletinOficial->titulo ?? '') }}">
 </div>
 
 <!-- Descripcion Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('descripcion', 'Descripcion:') !!}
-    {!! Form::text('descripcion', null, ['class' => 'form-control','maxlength' => 265,'maxlength' => 265]) !!}
+    <label for="descripcion">Descripcion:</label>
+    <input type="text" name="descripcion" id="descripcion" class="form-control" maxlength="265" value="{{ old('descripcion', $boletinOficial->descripcion ?? '') }}">
 </div>
 
 <!-- Orden Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('orden', 'Orden:') !!}
-    {!! Form::number('orden', null, ['class' => 'form-control']) !!}
+    <label for="orden">Orden:</label>
+    <input type="number" name="orden" id="orden" class="form-control" value="{{ old('orden', $boletinOficial->orden ?? '') }}">
 </div>
 
 @if(!isset($boletinOficial))
     <!-- Tipo Field -->
     <div class="form-group col-sm-6">
-        {!! Form::label('tipo', 'Tipo:') !!}
-        {!! Form::select('tipo',$tipos, null, ['class' => 'form-control', 'required']) !!}
+        <label for="tipo">Tipo:</label>
+        <select name="tipo" id="tipo" class="form-control" required>
+            @foreach ($tipos as $optionValue => $optionLabel)
+                <option value="{{ $optionValue }}" @selected((string) old('tipo', $boletinOficial->tipo ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+            @endforeach
+        </select>
     </div>
 @endif
 
 @if(!isset($boletinOficial))
     <!-- Anio Field -->
     <div class="form-group col-sm-6">
-        {!! Form::label('anio', 'Anio:') !!}
-        {!! Form::select('anio',$anios, null, ['class' => 'form-control']) !!}
+        <label for="anio">Anio:</label>
+        <select name="anio" id="anio" class="form-control">
+            @foreach ($anios as $optionValue => $optionLabel)
+                <option value="{{ $optionValue }}" @selected((string) old('anio', $boletinOficial->anio ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+            @endforeach
+        </select>
     </div>
 @endif
 
 <!-- Mes Field -->
 <div class="form-group col-sm-6">
-    {!! Form::label('mes', 'Mes:') !!}
-    {!! Form::select('mes',$meses, null, ['class' => 'form-control']) !!}
+    <label for="mes">Mes:</label>
+    <select name="mes" id="mes" class="form-control">
+        @foreach ($meses as $optionValue => $optionLabel)
+            <option value="{{ $optionValue }}" @selected((string) old('mes', $boletinOficial->mes ?? null) === (string) $optionValue)>{{ $optionLabel }}</option>
+        @endforeach
+    </select>
 </div>
 
 
@@ -45,7 +57,7 @@
 {{-- @if(!isset($boletinOficial)) --}}
     <!-- Archivo (nombre Field) -->
     <div class="form-group col-sm-10">
-        {!! Form::label('nombre', ' Archivo') !!}
+        <label for="nombre"> Archivo</label>
         <div class="input-group">
             <span class="input-group-btn">
                 <span class="btn btn-primary" onclick="$(this).parent().find('input[type=file]').click();">Seleccionar</span>
@@ -69,9 +81,9 @@
 <!-- Publica Field -->
 
     <div class="form-check">
-        {!! Form::hidden('publica', 0, ['class' => 'form-check-input']) !!}
-        {!! Form::checkbox('publica', '1', null, ['class' => 'form-check-input']) !!}
-        {!! Form::label('publica', 'Publica', ['class' => 'form-check-label']) !!}
+        <input type="hidden" name="publica" class="form-check-input" value="0">
+        <input type="checkbox" name="publica" id="publica" value="1" class="form-check-input" @checked(old('publica', $boletinOficial->publica ?? false))>
+        <label for="publica" class="form-check-label">Publica</label>
     </div>
 </div>
 
